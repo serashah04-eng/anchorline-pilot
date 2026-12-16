@@ -14,7 +14,7 @@ export const env = {
   geminiInputPrice: Number(process.env.GEMINI_INPUT_PRICE_PER_M ?? "0.30"),
   geminiOutputPrice: Number(process.env.GEMINI_OUTPUT_PRICE_PER_M ?? "2.50"),
 
-  gmailUser: process.env.GMAIL_USER ?? "",
+  gmailUser: (process.env.GMAIL_USER ?? "").trim(),
   gmailAppPassword: (process.env.GMAIL_APP_PASSWORD ?? "").replace(/\s+/g, ""),
   reportTo: (process.env.REPORT_TO ?? "squad_1@pg27.mesaschool.co")
     .split(",")
