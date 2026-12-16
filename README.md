@@ -84,3 +84,6 @@ cp .env.example .env.local   # fill in keys; without Upstash it stores state in 
 npm install
 npm run dev
 ```
+
+## Fork notes (this deployment)
+Forked from https://github.com/asmijain-creator/anchorline-news-pilot (all credit to the original author). Changes: Neon Postgres store (`DATABASE_URL`), `src/lib/risk.ts` deterministic gate + hard-limit clamping, mocked tests (`npm test`). See BUILD_STATUS.md and SUBMISSION.md.
