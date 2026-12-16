@@ -4,7 +4,7 @@
 - **GitHub repository:** https://github.com/serashah04-eng/anchorline-pilot
 - **Email sender / reader address:** sera_shah@pg27.mesaschool.co (Gmail IMAP/SMTP via App Password; only squad_1@pg27.mesaschool.co may change rules)
 - **First live run (16 Dec 2026, ~23:50 IST, market open):** 258 news items scanned, 39 analysed, 2 passed → paper buy orders CRTO (~7.7%) and BRSL (~7.5%); daily report emailed to squad_1@pg27.mesaschool.co. All integrations report connected on `/api/status`.
-- **Scheduler:** GitHub Actions (`.github/workflows/tick.yml`, `market-session.yml`, every 10 min) → `POST /api/tick` with Bearer secret; Vercel crons as backup. Status: APP_URL + CRON_SECRET repo secrets set; manual run requested on 16 Dec but no GitHub Actions run had appeared yet at submission time (check the Actions tab); Vercel crons in vercel.json are the backup. A live authenticated tick on 16 Dec succeeded.
+- **Scheduler:** GitHub Actions (`.github/workflows/tick.yml`, `market-session.yml`, every 10 min) → `POST /api/tick` with Bearer secret; Vercel crons as backup. Status: APP_URL + CRON_SECRET repo secrets set; verified: "Pilot scheduler" run #1 (manual dispatch, 16 Dec) completed successfully against the live site; scheduled runs follow every 10 min; Vercel crons in vercel.json are the backup. A live authenticated tick on 16 Dec succeeded.
 - **Paper-account connectivity:** verified 16 Dec 2026 (read-only): account ACTIVE, equity $100,000, broker clock reachable.
 - **Database:** Neon Postgres attached via Vercel (`DATABASE_URL`); live `/api/status` reports persistentStorage: true.
 
