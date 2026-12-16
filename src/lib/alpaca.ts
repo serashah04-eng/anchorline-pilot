@@ -1,5 +1,6 @@
 // Alpaca paper-trading and market-data client (REST, no SDK).
 import { env } from "./config";
+import { assertPaperEndpoint } from "./risk";
 
 function headers() {
   return {
@@ -16,7 +17,10 @@ async function call<T>(base: string, path: string, init: RequestInit = {}): Prom
   return (text ? JSON.parse(text) : null) as T;
 }
 
-const trade = <T,>(path: string, init?: RequestInit) => call<T>(env.alpacaTradingUrl, path, init);
+const trade = <T,>(path: string, init?: RequestInit) => {
+  assertPaperEndpoint(env.alpacaTradingUrl); // paper-only, always
+  return call<T>(env.alpacaTradingUrl, path, init);
+};
 const data = <T,>(path: string, init?: RequestInit) => call<T>(env.alpacaDataUrl, path, init);
 
 export interface Account {

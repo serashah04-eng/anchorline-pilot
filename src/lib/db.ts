@@ -2,6 +2,7 @@
 import { kvGet, kvSet } from "./store";
 import { DEFAULT_RULES, Rules } from "./config";
 import type { Scores } from "./rubric";
+import { enforceHardLimits } from "./risk";
 
 export type TradeStatus =
   | "planned" // decided before the open, waiting for the market
@@ -48,6 +49,7 @@ export interface Trade {
   pnlPct?: number;
   lesson?: string;
   cancelReason?: string;
+  riskChecks?: { name: string; pass: boolean; detail: string }[];
 }
 
 export interface Decision {
@@ -111,8 +113,8 @@ export interface RunLog {
 const cap = <T,>(arr: T[], n: number) => (arr.length > n ? arr.slice(arr.length - n) : arr);
 
 export const db = {
-  rules: async (): Promise<Rules> => ({ ...DEFAULT_RULES, ...(await kvGet<Partial<Rules>>("rules", {})) }),
-  setRules: (r: Rules) => kvSet("rules", r),
+  rules: async (): Promise<Rules> => enforceHardLimits({ ...DEFAULT_RULES, ...(await kvGet<Partial<Rules>>("rules", {})) }),
+  setRules: (r: Rules) => kvSet("rules", enforceHardLimits(r)), // emailed changes can never loosen assignment limits
 
   ruleChanges: () => kvGet<RuleChange[]>("ruleChanges", []),
   addRuleChange: async (c: RuleChange) => kvSet("ruleChanges", cap([...(await db.ruleChanges()), c], 100)),

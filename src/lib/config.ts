@@ -80,6 +80,7 @@ export function configStatus() {
     gemini: Boolean(env.geminiKey),
     gmail: Boolean(env.gmailUser && env.gmailAppPassword),
     storage: Boolean(
+      process.env.DATABASE_URL || process.env.POSTGRES_URL ||
       (process.env.KV_REST_API_URL && process.env.KV_REST_API_TOKEN) ||
         (process.env.UPSTASH_REDIS_REST_URL && process.env.UPSTASH_REDIS_REST_TOKEN),
     ),

@@ -1,4 +1,5 @@
 // The autonomous loop. One "tick" every ~10 minutes does whatever the clock calls for.
+import { checkBuy } from "./risk";
 import { alpaca, Account, Clock, Snapshot, snapshotChangePct, snapshotPrice } from "./alpaca";
 import { analyzeNews } from "./analyst";
 import { env, Rules } from "./config";
@@ -301,6 +302,27 @@ async function placeBuy(ctx: Ctx, t: Trade, account: { cash: number; equity: num
   t.qty = qty;
   t.refPrice = price;
   t.plannedPct = Math.round(((qty * price) / account.equity) * 1000) / 10;
+  // Final deterministic gate (risk.ts): news link, 10% cap incl. pending, cash reserve, duplicate event, kill switch.
+  const gate = checkBuy(
+    { symbol: t.symbol, newsUrl: t.news.url, newsPublishedAt: t.news.publishedAt, newsId: t.news.id, adjustedScore: t.adjustedScore, qty, price },
+    {
+      equity: account.equity,
+      cash: account.cash,
+      pendingBuyNotional: pendingNotional,
+      existingNotional: ctx.trades.filter((x) => x !== t && x.symbol === t.symbol && ["open", "pending_buy"].includes(x.status)).reduce((s, x) => s + x.qty * (x.entryPrice ?? x.refPrice), 0),
+      marketOpen: true,
+      tradedNewsIds: ctx.trades.filter((x) => x !== t && x.status !== "cancelled" && x.status !== "planned").map((x) => x.news.id),
+      openOrPendingSymbols: [],
+      killSwitch: r.tradingPaused,
+    },
+    { ...r, minConfidence: 0.5, maxNewsAgeHours: 24 * 7 },
+  );
+  t.riskChecks = gate.checks;
+  if (!gate.ok) {
+    t.status = "cancelled";
+    t.cancelReason = "Risk gate: " + gate.checks.filter((c) => !c.pass).map((c) => `${c.name} (${c.detail})`).join("; ");
+    return false;
+  }
   if (ctx.dry || !env.tradingEnabled) {
     ctx.notes.push(`[dry] would buy ${qty} ${t.symbol} (~${t.plannedPct}%)`);
     return true;
