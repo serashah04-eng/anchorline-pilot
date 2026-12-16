@@ -15,8 +15,8 @@ Base: fork of `asmijain-creator/anchorline-news-pilot` (attribution kept; no LIC
 | Inbound email instructions | `inbox.ts` (IMAP, sender + auth check, Gemini → bounded rules, reply) | complete | + `enforceHardLimits` on every saved rule set | T12–T14 pass |
 | Daily report pre-open | `report.ts`, once per period | complete | — | verify with `?dry=1&report=1&html=1` |
 | Dashboards ×3 | `/karthik`, `/family/01`, `/owner`, `/audit` | complete | — | live 200 |
-| Persistent DB | Upstash Redis | partial→complete when Neon attached | `store.ts` now Neon Postgres (jsonb KV + locks, auto-migrate), Upstash/local fallback | blocked: Neon install pending |
-| Scheduler | GitHub Actions every 10 min + Vercel crons | partial | APP_URL secret set | blocked: CRON_SECRET secret pending |
+| Persistent DB | Upstash Redis | partial→complete when Neon attached | `store.ts` now Neon Postgres (jsonb KV + locks, auto-migrate), Upstash/local fallback | Neon attached, live persistentStorage: true |
+| Scheduler | GitHub Actions every 10 min + Vercel crons | partial | APP_URL secret set | secrets set; first live tick OK |
 | Cron endpoint auth | Bearer CRON_SECRET | complete | — | live: no-auth → 401 |
 | Production build | next build | complete | — | pass |
-| Gmail send/read | nodemailer + imapflow | blocked | — | needs GMAIL_USER / APP_PASSWORD |
+| Gmail send/read | nodemailer + imapflow | complete | — | live: daily report sent 16 Dec |

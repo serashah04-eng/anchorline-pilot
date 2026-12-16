@@ -2,8 +2,9 @@
 
 - **Live dashboard:** https://anchorline-pilot-hazel.vercel.app  (views: `/karthik`, `/family/01`, `/owner`, `/audit`) — verified HTTP 200 on 16 Dec 2026.
 - **GitHub repository:** https://github.com/serashah04-eng/anchorline-pilot
-- **Email sender / reader address:** _to be filled once the bot Gmail is configured_
-- **Scheduler:** GitHub Actions (`.github/workflows/tick.yml`, `market-session.yml`, every 10 min) → `POST /api/tick` with Bearer secret; Vercel crons as backup. Status: APP_URL set; CRON_SECRET repo secret pending.
+- **Email sender / reader address:** sera_shah@pg27.mesaschool.co (Gmail IMAP/SMTP via App Password; only squad_1@pg27.mesaschool.co may change rules)
+- **First live run (16 Dec 2026, ~23:50 IST, market open):** 258 news items scanned, 39 analysed, 2 passed → paper buy orders CRTO (~7.7%) and BRSL (~7.5%); daily report emailed to squad_1@pg27.mesaschool.co. All integrations report connected on `/api/status`.
+- **Scheduler:** GitHub Actions (`.github/workflows/tick.yml`, `market-session.yml`, every 10 min) → `POST /api/tick` with Bearer secret; Vercel crons as backup. Status: APP_URL + CRON_SECRET repo secrets set; workflow triggered manually on 16 Dec to confirm, then runs on its 10-minute schedule.
 - **Paper-account connectivity:** verified 16 Dec 2026 (read-only): account ACTIVE, equity $100,000, broker clock reachable.
 - **Database:** Neon Postgres attached via Vercel (`DATABASE_URL`); live `/api/status` reports persistentStorage: true.
 
@@ -19,8 +20,8 @@ Not yet automated: fill reconciliation against a broker mock; no-trade-day repor
 ## Remaining manual actions
 1. ~~Alpaca paper keys~~ done.
 2. ~~Neon~~ done.
-3. Bot Gmail: set `GMAIL_USER`, `GMAIL_APP_PASSWORD` in Vercel.
-4. Add GitHub Actions secret `CRON_SECRET` (same value as Vercel's).
+3. ~~Bot Gmail~~ done.
+4. ~~CRON_SECRET GitHub secret~~ done.
 5. Share paper key pair + bot email with the assessors via their form.
 
 ## Assumptions / limitations
